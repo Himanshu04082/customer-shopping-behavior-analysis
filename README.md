@@ -104,7 +104,7 @@ Performed analytical SQL queries to generate business insights using:
 - Revenue by Age Group
 - Shipping Type Analysis
 - Repeat Customer Analysis
-- Top Customers & Product Insights
+- Category Performance & Product Insights
 
 ---
 
@@ -131,14 +131,19 @@ Connected Power BI directly with the MySQL database to create an interactive bus
 
 ---
 
-# 💡 Business Insights Generated
+# 💡 Key Findings
 
-- Identified high revenue-generating product categories
-- Compared spending behavior of subscribers vs non-subscribers
-- Analyzed customer purchasing patterns
-- Detected products with highest discount usage
-- Segmented customers into New, Returning, and Loyal groups
-- Evaluated customer behavior across different age groups
+*Based on synthetic data: these show the analysis method, not real market behaviour.*
+
+| Area | Finding |
+|---|---|
+| Overall | 3,900 purchases, $233,081 revenue, $59.76 average purchase |
+| Category | Clothing gives 44.7% of revenue and Accessories 31.8% |
+| Order value | Category revenue differs mainly because of order count; average order value is $57 to $60 |
+| Gender | Male revenue ($157,890) is about twice female revenue ($75,191) because there are more male customers; average purchase is similar ($59.54 vs $60.25) |
+| Subscription | 27% of customers subscribe; their average purchase ($59.49) is close to non-subscribers ($59.87) |
+| Repeat buyers | 93.1% of subscribers and 90.7% of non-subscribers have 5+ previous purchases |
+| Age group | Revenue ranges from $55,763 to $62,143, with similar average purchases across groups |
 
 ---
 
