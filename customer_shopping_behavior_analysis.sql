@@ -8,7 +8,7 @@ group by gender;
 -- Which customers used a discount but still spent more than the average purchase amount?
 select customer_id , purchase_amount
 from customer
-where discount_applied = 'Yes' and purchase_amount >= (select AVG(purchase_amount)from customer);
+where discount_applied = 'Yes' and purchase_amount > (select AVG(purchase_amount)from customer);
 
 -- Top 5 products with the highest average review rating
 SELECT item_purchased,
@@ -43,6 +43,7 @@ ORDER BY discount_rate DESC
 LIMIT 5;
 
 -- Categorize customers as New, Returning, or Loyal based on previous purchases
+-- Assumed business rule: New = 1, Returning = 2 to 10, Loyal = more than 10
 with customer_type as (
 select customer_id, previous_purchases,
 CASE
@@ -57,12 +58,12 @@ select customer_segment, count(*) as "Number of Customers"
 from customer_type
 group by customer_segment;
 
--- Top 3 most purchased products within each category
+-- Top 3 most purchased products within each category (ties broken alphabetically)
 with item_counts as (
 select category,
 item_purchased,
 COUNT(customer_id)as total_orders,
-ROW_NUMBER() over(partition by category order by count(customer_id)DESC) as item_rank
+ROW_NUMBER() over(partition by category order by count(customer_id) DESC, item_purchased) as item_rank
 from customer
 group by category, item_purchased
 )
@@ -71,12 +72,13 @@ select item_rank, category, item_purchased, total_orders
 from item_counts
 where Item_rank <=3;
 
--- Repeat buyers with 5+ purchases who are also subscribers
-select subscription_status,
-count(customer_id) as repeat_buyers
-from customer
-where previous_purchases > 5
-group by subscription_status;
+-- Share of repeat buyers (5+ previous purchases) among subscribers and non-subscribers
+SELECT subscription_status,
+       COUNT(*) AS total_customers,
+       SUM(CASE WHEN previous_purchases >= 5 THEN 1 ELSE 0 END) AS repeat_buyers,
+       ROUND(100.0 * SUM(CASE WHEN previous_purchases >= 5 THEN 1 ELSE 0 END) / COUNT(*), 1) AS repeat_buyer_pct
+FROM customer
+GROUP BY subscription_status;
 
 -- Revenue Contribution of each Age group
 select age_group,
@@ -85,16 +87,12 @@ from customer
 group by age_group
 order by total_revenue desc;
 
--- Top spending customer in each category
-WITH ranked_customers AS (
-    SELECT category,
-           customer_id,
-           SUM(purchase_amount) AS total_spend,
-           RANK() OVER(PARTITION BY category ORDER BY SUM(purchase_amount) DESC) AS rnk
-    FROM customer
-    GROUP BY category, customer_id
-)
-
-SELECT *
-FROM ranked_customers
-WHERE rnk = 1;
+-- Category performance: orders, revenue, average order value and revenue share
+SELECT category,
+       COUNT(*) AS orders,
+       SUM(purchase_amount) AS revenue,
+       ROUND(AVG(purchase_amount), 2) AS avg_order_value,
+       ROUND(100.0 * SUM(purchase_amount) / SUM(SUM(purchase_amount)) OVER (), 1) AS revenue_share_pct
+FROM customer
+GROUP BY category
+ORDER BY revenue DESC;
