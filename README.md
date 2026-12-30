@@ -12,6 +12,23 @@ CSV Dataset → Python Data Cleaning → MySQL Database Integration → SQL Anal
 
 ---
 
+# 🗂️ Data Source & Limitations
+
+**Source:** [Customer Shopping Trends Dataset](https://www.kaggle.com/datasets/iamsouravbanerjee/customer-shopping-trends-dataset) by Sourav Banerjee (Kaggle).
+
+**This is synthetic data.** The dataset description states that it was generated using ChatGPT for learning and practice. The findings in this project demonstrate an analysis workflow and do not describe real customer behaviour.
+
+**Size:** 3,900 rows and 18 columns, one record per customer.
+
+**Limitations**
+
+- **Gender, subscription and discounts are entangled.** No female customer is subscribed or received a discount, and every subscriber is male and received a discount. Their separate effects cannot be measured.
+- **No dates.** Trends and customer retention cannot be analyzed.
+- **No cost data.** Profit and the cost of discounts cannot be measured.
+- **Assumption:** "Bi-Weekly" is treated as every 14 days.
+
+---
+
 # 🛠️ Tools & Technologies Used
 
 - Python
