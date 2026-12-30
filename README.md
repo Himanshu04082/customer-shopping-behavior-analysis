@@ -12,6 +12,12 @@ CSV Dataset → Python Data Cleaning → MySQL Database Integration → SQL Anal
 
 ---
 
+# ❓ Business Question
+
+Which customer segments and product categories should marketing focus on, and do subscriptions or discounts go with higher spending?
+
+---
+
 # 🗂️ Data Source & Limitations
 
 **Source:** [Customer Shopping Trends Dataset](https://www.kaggle.com/datasets/iamsouravbanerjee/customer-shopping-trends-dataset) by Sourav Banerjee (Kaggle).
@@ -143,7 +149,18 @@ Connected Power BI directly with the MySQL database to create an interactive bus
 | Gender | Male revenue ($157,890) is about twice female revenue ($75,191) because there are more male customers; average purchase is similar ($59.54 vs $60.25) |
 | Subscription | 27% of customers subscribe; their average purchase ($59.49) is close to non-subscribers ($59.87) |
 | Repeat buyers | 93.1% of subscribers and 90.7% of non-subscribers have 5+ previous purchases |
+| Statistical tests | No significant difference in average purchase across gender, subscription, discount, shipping, age group, category or season (Welch t-test / ANOVA with Bonferroni correction) |
 | Age group | Revenue ranges from $55,763 to $62,143, with similar average purchases across groups |
+
+---
+
+# ✅ Recommendations
+
+*These show how the analysis would guide decisions. The data is synthetic, so test them on real data before acting.*
+
+1. **Protect stock and visibility for Clothing and Accessories.** Together they give 76.6% of revenue.
+2. **Do not assume discounts or subscriptions raise spending.** Average purchase amounts are similar with and without them. Run an A/B test before expanding either.
+3. **Collect better data.** Add transaction dates and product cost, and record several purchases per customer, to measure retention and profit.
 
 ---
 
