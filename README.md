@@ -48,6 +48,16 @@ Which customer segments and product categories should marketing focus on, and do
 
 ---
 
+# ▶️ How to Run
+
+1. Install the libraries: `pip install -r requirements.txt`
+2. Create the database in MySQL: `CREATE DATABASE customer_behavior;`
+3. Run `customer_behavior_analysis.ipynb` from top to bottom and enter your MySQL password when asked.
+4. In MySQL, run `USE customer_behavior;` and then `customer_shopping_behavior_analysis.sql`.
+5. Open `customer_behavior_dashboard.pbix` in Power BI Desktop.
+
+---
+
 # 📂 Project Files
 
 ```text
@@ -55,6 +65,8 @@ customer_behavior_analysis.ipynb
 customer_shopping_behavior_analysis.sql
 customer_behavior_dashboard.pbix
 customer_shopping_behavior.csv
+dashboard.png
+requirements.txt
 README.md
 ```
 
